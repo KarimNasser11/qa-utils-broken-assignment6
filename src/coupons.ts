@@ -11,7 +11,12 @@ const COUPONS: Record<string, Coupon> = {
 };
 
 export function applyCoupon(total: number, code: string): number {
-  const coupon = COUPONS[code];
+  const coupon = COUPONS[code.trim().toUpperCase()];
+  if (!coupon) {
+    throw new Error(
+      `applyCoupon failed: unknown coupon code, expected one of ${Object.keys(COUPONS).join(', ')} but received '${code}'`,
+    );
+  }
   if (coupon.kind === 'percent') {
     return Math.round(total * (100 - coupon.value)) / 100;
   }
